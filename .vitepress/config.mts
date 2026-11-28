@@ -31,6 +31,7 @@ export default defineConfig({
           { text: 'Filtering Requests', link: '/guide/filtering' },
           { text: 'TypeScript', link: '/guide/typescript' },
           { text: 'Passthrough Requests', link: '/guide/passthrough' },
+          { text: 'Nock Back', link: '/guide/nock-back' },
         ],
       },
       {
@@ -42,7 +43,7 @@ export default defineConfig({
           { text: 'Recorder', link: '/api/recorder' },
           { text: 'Definitions and Fixtures', link: '/api/definitions' },
           { text: 'Events', link: '/api/events' },
-          { text: 'Nock Back', link: '/api/nock-back' },
+          { text: 'Nock Back API', link: '/api/nock-back' },
         ],
       },
       {

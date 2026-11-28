@@ -9,19 +9,19 @@ description: "Match hosts, paths, request bodies, and query strings."
 
 The request hostname can be a string, URL, or a RegExp.
 
-```js
+```ts
 const scope = nock('http://www.example.com')
   .get('/resource')
   .reply(200, 'domain matched')
 ```
 
-```js
+```ts
 const scope = nock(new URL('http://www.example.com'))
   .get('/resource')
   .reply(200, 'domain matched')
 ```
 
-```js
+```ts
 const scope = nock(/example\.com/)
   .get('/resource')
   .reply(200, 'domain regex matched')
@@ -35,7 +35,7 @@ A string must include the protocol (`http://` or `https://`); otherwise Nock thr
 
 Nock has convenience methods for `GET`, `POST`, `PUT`, `HEAD`, `DELETE`, `PATCH`, `OPTIONS`, and `MERGE`. Use `.intercept(path, method)` for any other method:
 
-```js
+```ts
 nock('http://example.test').intercept('/resource', 'PURGE').reply(204)
 ```
 
@@ -43,7 +43,7 @@ nock('http://example.test').intercept('/resource', 'PURGE').reply(204)
 
 The scope protocol must match the request protocol. The default port is `80` for `http://` and `443` for `https://`; specify a non-standard port in the scope URL:
 
-```js
+```ts
 nock('https://secure.example.test').get('/resource').reply(200)
 nock('http://example.test:8081').get('/resource').reply(200)
 ```
@@ -54,7 +54,7 @@ The request path can be a string, a RegExp, or a function. Use any [supported HT
 
 Using a string:
 
-```js
+```ts
 const scope = nock('http://www.example.com')
   .get('/resource')
   .reply(200, 'path matched')
@@ -62,7 +62,7 @@ const scope = nock('http://www.example.com')
 
 Using a regular expression:
 
-```js
+```ts
 const scope = nock('http://www.example.com')
   .get(/source$/)
   .reply(200, 'path using regex matched')
@@ -70,7 +70,7 @@ const scope = nock('http://www.example.com')
 
 Using a function:
 
-```js
+```ts
 const scope = nock('http://www.example.com')
   .get(uri => uri.includes('cats'))
   .reply(200, 'path using function matched')
@@ -78,7 +78,7 @@ const scope = nock('http://www.example.com')
 
 Nock accepts `'*'` as a path string, but string paths are exact matches; `'*'` is not a glob that matches every path. Use a RegExp or function for a broad path match:
 
-```js
+```ts
 nock('http://www.example.com')
   .get(/.*/)
   .reply(200, 'any path')
@@ -90,7 +90,7 @@ You can specify the request body as the second argument to an HTTP method specif
 
 **String**: nock will exact match the stringified request body with the provided string
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/login', 'username=pgte&password=123456')
   .reply(200, { id: '123ABC' })
@@ -98,7 +98,7 @@ nock('http://www.example.com')
 
 **Buffer**: nock will exact match the stringified request body with the provided buffer
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/login', Buffer.from([0xff, 0x11]))
   .reply(200, { id: '123ABC' })
@@ -106,7 +106,7 @@ nock('http://www.example.com')
 
 **RegExp**: nock will test the stringified request body against the provided RegExp
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/login', /username=\w+/gi)
   .reply(200, { id: '123ABC' })
@@ -114,7 +114,7 @@ nock('http://www.example.com')
 
 **JSON object**: nock will exact match the request body with the provided object. In order to increase flexibility, nock also supports RegExp as an attribute value for the keys:
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/login', { username: 'pgte', password: /.+/i })
   .reply(200, { id: '123ABC' })
@@ -122,7 +122,7 @@ nock('http://www.example.com')
 
 **Function**: nock will evaluate the function providing the request body object as first argument. Return true if it should be considered a match:
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/login', body => body.username && body.password)
   .reply(200, { id: '123ABC' })
@@ -130,7 +130,7 @@ nock('http://www.example.com')
 
 In case you need to perform a partial matching on a complex, nested request body you should have a look at libraries like [lodash.matches](https://lodash.com/docs/#matches). Indeed, partial matching can be achieved as:
 
-```js
+```ts
 nock('http://www.example.com')
   .post('/user', _.matches({ address: { country: 'US' } }))
   .reply(200, { id: '123ABC' })
@@ -146,13 +146,13 @@ nock('http://www.example.com')
 
 Nock understands query strings. Search parameters can be included as part of the path:
 
-```js
+```ts
 nock('http://example.com').get('/users?foo=bar').reply(200)
 ```
 
 Instead of placing the entire URL, you can specify the query part as an object:
 
-```js
+```ts
 nock('http://example.com')
   .get('/users')
   .query({ name: 'pedro', surname: 'teixeira' })
@@ -161,7 +161,7 @@ nock('http://example.com')
 
 Nock supports array-style/object-style query parameters. The encoding format matches with request module.
 
-```js
+```ts
 nock('http://example.com')
   .get('/users')
   .query({
@@ -176,7 +176,7 @@ nock('http://example.com')
 
 A `URLSearchParams` instance can be provided.
 
-```js
+```ts
 const params = new URLSearchParams({ foo: 'bar' })
 
 nock('http://example.com').get('/').query(params).reply(200)
@@ -184,7 +184,7 @@ nock('http://example.com').get('/').query(params).reply(200)
 
 Nock supports passing a function to query. The function determines if the actual query matches or not.
 
-```js
+```ts
 nock('http://example.com')
   .get('/users')
   .query(actualQueryObject => {
@@ -198,7 +198,7 @@ nock('http://example.com')
 
 To mock the entire url regardless of the passed query string:
 
-```js
+```ts
 nock('http://example.com')
   .get('/users')
   .query(true)
@@ -208,7 +208,7 @@ nock('http://example.com')
 A query string that is already [URL encoded](https://en.wikipedia.org/wiki/Percent-encoding) can be
 matched by passing the `encodedQueryParams` flag in the options when creating the Scope.
 
-```js
+```ts
 nock('http://example.com', { encodedQueryParams: true })
   .get('/users')
   .query('foo%5Bbar%5D%3Dhello%20world%21')
@@ -221,7 +221,7 @@ For URL-encoded query matching behavior, see [Scope Options](/api/scope-options#
 
 Pass `reqheaders` when creating a scope to require request headers. Header names are case-insensitive; values can be strings, regular expressions, or functions:
 
-```js
+```ts
 const scope = nock('http://example.test', {
   reqheaders: {
     authorization: /^Bearer /,
@@ -234,7 +234,7 @@ const scope = nock('http://example.test', {
 
 Use `badheaders` to reject requests containing any listed header:
 
-```js
+```ts
 nock('http://example.test', { badheaders: ['cookie', 'x-forwarded-for'] })
   .get('/resource')
   .reply(200)
@@ -242,7 +242,7 @@ nock('http://example.test', { badheaders: ['cookie', 'x-forwarded-for'] })
 
 Use `.basicAuth()` for a Basic authorization header:
 
-```js
+```ts
 const scope = nock('http://example.test')
   .get('/resource')
   .basicAuth({ user: 'alice', pass: 'secret' })
@@ -257,7 +257,7 @@ scope.done()
 
 Use `.matchHeader()` to apply header matching to an interceptor or subsequent interceptors on a scope:
 
-```js
+```ts
 nock('http://example.test')
   .get('/resource')
   .matchHeader('accept', 'application/json')
@@ -270,7 +270,7 @@ If no request headers are specified, Nock does not match request headers. In v15
 
 Define multiple expected requests on one scope by chaining method and reply calls:
 
-```js
+```ts
 const scope = nock('http://example.test')
   .get('/users/1')
   .reply(404)

@@ -9,7 +9,7 @@ description: "Allow selected requests to reach the network while mocking others.
 
 If you need some request on the same host name to be mocked and some others to **really** go through the HTTP stack, you can use the `allowUnmocked` option like this:
 
-```js
+```ts
 const scope = nock('http://my.existing.service.com', { allowUnmocked: true })
   .get('/my/url')
   .reply(200, 'OK!')
@@ -26,7 +26,7 @@ When `{ allowUnmocked: true }` lets a request reach the real server, no intercep
 
 For more granular control over which requests should hit the real server, you can use `passthrough()`. While `allowUnmocked` lets through any request that doesn't match an interceptor, `passthrough()` lets you specify exactly which requests go through the HTTP stack.
 
-```js
+```ts
 const scope = nock('http://my.existing.service.com')
   .get('/mock')
   .reply(200, { users: ['fake'] })
@@ -39,7 +39,7 @@ const scope = nock('http://my.existing.service.com')
 
 You can use `passthrough()` with query strings, header matching, and other interceptor features:
 
-```js
+```ts
 nock('http://my.existing.service.com')
   .get('/api/data')
   .query({ live: 'true' })
@@ -49,7 +49,7 @@ nock('http://my.existing.service.com')
 
 Like other interceptors, passthrough interceptors are consumed when matched. They work with modifiers like `times()`, `persist()`, and `optionally()`:
 
-```js
+```ts
 // Passthrough the first 3 requests, then fail
 nock('http://example.com').get('/').times(3).passthrough()
 

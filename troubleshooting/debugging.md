@@ -8,7 +8,7 @@ description: "Use Node debug logging to diagnose why requests do not match inter
 Nock uses node internals [`debuglog`](https://nodejs.org/api/util.html#utildebuglogsection-callbackg), so just run with environmental variable `NODE_DEBUG` set to `nock:*`.
 
 ```sh
-NODE_DEBUG=nock:* node my_test.js
+NODE_DEBUG=nock:* node my_test.ts
 ```
 
 Each step in the matching process is logged this way and can be useful when determining why a request was not intercepted by Nock.
@@ -30,7 +30,7 @@ Enable a single area instead of `nock:*`:
 
 The following shows that matching failed because the request had an extra search parameter.
 
-```js
+```ts
 import got from 'got'
 import nock from 'nock'
 
@@ -40,7 +40,7 @@ await got('http://example.com/?foo=bar&baz=foz')
 ```
 
 ```sh
-NODE_DEBUG=nock:scope:example.com node my_test.js
+NODE_DEBUG=nock:scope:example.com node my_test.ts
 ```
 
 ```sh

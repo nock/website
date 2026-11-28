@@ -7,25 +7,31 @@ description: "Install Nock and create a first HTTP mock."
 
 Nock is an HTTP mocking and expectations library for Node.js. It lets you test code that makes HTTP requests without depending on a live service.
 
-Nock uses [`@mswjs/interceptors`](https://github.com/mswjs/interceptors) to intercept Node.js HTTP requests and `fetch`.
-
 ## Install Nock
 
 Install Nock as a development dependency with your package manager:
 
-```sh
+::: code-group
+
+```sh [pnpm]
+pnpm add -D nock
+```
+
+```sh [npm]
 npm install --save-dev nock
-# or
-pnpm add --save-dev nock
-# or
+```
+
+```sh [yarn]
 yarn add --dev nock
 ```
+
+:::
 
 ## Create a Mock
 
 Define an interceptor before the request. Nock matches the origin and request details, then returns the configured response.
 
-```js
+```ts
 import assert from 'node:assert/strict'
 import nock from 'nock'
 

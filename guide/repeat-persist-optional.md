@@ -11,7 +11,7 @@ By default, an interceptor matches one request. Choose an exact repeat count, pe
 
 Use `.times(n)` to repeat the same response an exact number of times:
 
-```js
+```ts
 const scope = nock('http://example.test')
   .get('/resource')
   .times(2)
@@ -24,7 +24,7 @@ scope.done()
 
 The `.once()`, `.twice()`, and `.thrice()` methods are shorthand for `.times(1)`, `.times(2)`, and `.times(3)`:
 
-```js
+```ts
 nock('http://example.test').get('/one').once().reply(200)
 nock('http://example.test').get('/two').twice().reply(200)
 nock('http://example.test').get('/three').thrice().reply(200)
@@ -36,7 +36,7 @@ Once the configured number of requests is matched, the interceptor is consumed. 
 
 Call `.persist()` on a scope to keep its interceptors active for repeated requests:
 
-```js
+```ts
 const scope = nock('http://example.test')
   .persist()
   .get('/health')
@@ -53,7 +53,7 @@ A persisted scope is considered done after its first matching request. Call `.pe
 
 Use `.optionally()` when a request may or may not occur. An unconsumed optional interceptor does not appear in `pendingMocks()` and does not prevent `scope.isDone()` or `scope.done()` from succeeding:
 
-```js
+```ts
 const scope = nock('http://example.test')
   .get('/optional')
   .optionally()
@@ -64,7 +64,7 @@ scope.done()
 
 Pass a boolean to toggle optional behavior dynamically:
 
-```js
+```ts
 const addOptionalMock = optional =>
   nock('http://example.test')
     .get('/conditional')

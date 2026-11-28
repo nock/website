@@ -1,17 +1,17 @@
 ---
-title: "Nock Back"
-description: "Record and replay HTTP fixtures with Nock Back."
+title: "Nock Back API Reference"
+description: "Nock Back configuration, fixture options, modes, and context API."
 ---
 
-# Nock Back
+# Nock Back API Reference
 
-Nock Back records HTTP interactions to fixture files and replays them in later test runs.
+For a task-oriented walkthrough of recording and replaying fixtures in tests, see the [Nock Back guide](/guide/nock-back). This page documents the configuration, options, modes, and context API.
 
-## Setup
+## Configuration
 
 Set the fixture directory and mode before loading fixtures. Nock Back defaults to `dryrun` mode.
 
-```js
+```ts
 import nock from 'nock'
 
 const nockBack = nock.back
@@ -19,18 +19,19 @@ nockBack.fixtures = './nockFixtures'
 nockBack.setMode('record')
 ```
 
-### Setup Properties
+### Properties and Methods
 
-- `nockBack.fixtures` : path to fixture directory
-- `nockBack.setMode()` : the mode to use
+- `nockBack.fixtures`: path to the fixture directory
+- `nockBack.setMode(mode)`: set the mode to use
+- `nockBack.currentMode`: get the current mode
 
-## Record and Replay a Fixture
+## Load a Fixture
 
 In `record` mode, a missing fixture is recorded and written when `nockDone()` is called. In the default `dryrun` mode, an existing fixture is replayed, but a missing fixture is not recorded; unmatched requests are allowed to reach the network.
 
 The promise API returns `nockDone` and a context with the loaded scopes:
 
-```js
+```ts
 const { nockDone, context } = await nockBack('example.json')
 
 try {
@@ -43,7 +44,7 @@ try {
 
 The callback API is also available. Inside a regular (non-arrow) callback, `this` is the same `context` object:
 
-```js
+```ts
 nockBack('example.json', function (nockDone) {
   fetch('https://api.example.test/users').finally(() => {
     this.assertScopesFinished()
@@ -54,7 +55,7 @@ nockBack('example.json', function (nockDone) {
 
 ### Context
 
-The `context` has these members:
+The `context` returned by the promise API has these members:
 
 - `scopes`: the Nock scopes loaded from the fixture (empty when the fixture is being recorded)
 - `isLoaded`: whether an existing fixture was loaded
@@ -72,7 +73,7 @@ Pass an options object as the second argument:
 
 ### Example: Normalize a Request Body
 
-```js
+```ts
 function normalizeScope(scope) {
   scope.filteringRequestBody((body, aRecordedBody) => {
     if (typeof body !== 'string' || typeof aRecordedBody !== 'string') {
@@ -121,7 +122,7 @@ To set the mode call `nockBack.setMode(mode)` or run the tests with the `NOCK_BA
 
 Use fixture inspection alongside normal assertions on the code under test:
 
-```js
+```ts
 import assert from 'node:assert/strict'
 import nock from 'nock'
 

@@ -11,7 +11,7 @@ Calls to nock() return a scope which you can assert by calling `scope.done()`. T
 
 Example:
 
-```js
+```ts
 const scope = nock('http://google.com')
   .get('/')
   .reply(200, 'Hello from Google!')
@@ -33,7 +33,7 @@ Call `scope.done()` to assert that all calls specified on that scope were made. 
 
 You can call `isDone()` on a single expectation to determine if the expectation was met:
 
-```js
+```ts
 const scope = nock('http://google.com').get('/').reply(200)
 
 scope.isDone() // will return false
@@ -41,7 +41,7 @@ scope.isDone() // will return false
 
 It is also available in the global scope, which will determine if all expectations have been met:
 
-```js
+```ts
 nock.isDone()
 ```
 
@@ -49,7 +49,7 @@ nock.isDone()
 
 If a scope is not done, you can inspect the scope to infer which ones are still pending using the `scope.pendingMocks()` function:
 
-```js
+```ts
 if (!scope.isDone()) {
   console.error('pending mocks: %j', scope.pendingMocks())
 }
@@ -57,7 +57,7 @@ if (!scope.isDone()) {
 
 It is also available in the global scope:
 
-```js
+```ts
 console.error('pending mocks: %j', nock.pendingMocks())
 ```
 
@@ -67,13 +67,13 @@ You can see every mock that is currently active (i.e. might potentially reply to
 
 You probably don't need to use this - it mainly exists as a mechanism to recreate the previous (now-changed) behavior of `pendingMocks()`.
 
-```js
+```ts
 console.error('active mocks: %j', scope.activeMocks())
 ```
 
 It is also available in the global scope:
 
-```js
+```ts
 console.error('active mocks: %j', nock.activeMocks())
 ```
 

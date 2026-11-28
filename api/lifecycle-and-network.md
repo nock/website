@@ -9,7 +9,7 @@ description: "Restore and activate Nock, control real HTTP requests, and reset n
 
 You can restore the HTTP interceptor to the normal unmocked behaviour by calling:
 
-```js
+```ts
 nock.restore()
 ```
 
@@ -23,7 +23,7 @@ nock.restore()
 
 Nock is activated when you import it. Only for cases where it has been deactivated using [nock.restore()](/api/lifecycle-and-network#restore-nock), you can reactivate the HTTP interceptor to start intercepting HTTP calls using:
 
-```js
+```ts
 nock.activate()
 ```
 
@@ -33,7 +33,7 @@ Calling `nock.activate()` while Nock is already active throws `Nock already acti
 
 Use `nock.isActive()` to check whether the HTTP interceptor is currently active:
 
-```js
+```ts
 if (!nock.isActive()) {
   nock.activate()
 }
@@ -43,7 +43,7 @@ if (!nock.isActive()) {
 
 Use `nock.cleanAll()` to remove all registered interceptors, including persistent interceptors. This does not restore the HTTP interceptor:
 
-```js
+```ts
 nock.cleanAll()
 ```
 
@@ -51,7 +51,7 @@ nock.cleanAll()
 
 Use `nock.abortPendingRequests()` to clear the timers Nock uses for delayed replies. Delayed requests that are still waiting do not complete; they are not rejected with an error.
 
-```js
+```ts
 nock.abortPendingRequests()
 ```
 
@@ -59,7 +59,7 @@ nock.abortPendingRequests()
 
 Use `nock.removeInterceptor()` with an interceptor instance:
 
-```js
+```ts
 const interceptor = nock('http://example.org').get('/resource')
 interceptor.reply(200, 'OK')
 nock.removeInterceptor(interceptor)
@@ -67,7 +67,7 @@ nock.removeInterceptor(interceptor)
 
 You can also pass a request descriptor. `method` defaults to `GET`, `proto` to `http`, and `path` to `/`. Use `host` for the hostname; include a non-default port in the host value.
 
-```js
+```ts
 nock.removeInterceptor({ host: 'localhost', path: '/mockedResource' })
 
 nock.removeInterceptor({
@@ -84,7 +84,7 @@ nock.removeInterceptor({
 
 Use `scope.clone()` to create a new scope with the same base URL and scope options:
 
-```js
+```ts
 const scope = nock('http://example.test')
 const getScope = scope.get('/').reply(200)
 const postScope = scope.clone().post('/').reply(200)
@@ -97,7 +97,7 @@ You can bypass Nock completely by setting the `NOCK_OFF` environment variable to
 This way you can have your tests hit the real servers just by switching on this environment variable.
 
 ```sh
-NOCK_OFF=true node my_test.js
+NOCK_OFF=true node my_test.ts
 ```
 
 ## Control Real Network Requests
@@ -108,13 +108,13 @@ By default, any requests made to a host that is not mocked will be executed norm
 
 For disabling real http requests.
 
-```js
+```ts
 nock.disableNetConnect()
 ```
 
 So, if you try to request any host not 'nocked', it will fail with a `NetConnectNotAllowedError`. Its message includes the host, port, and path.
 
-```js
+```ts
 nock.disableNetConnect()
 const req = http.get('http://google.com/')
 req.on('error', err => {
@@ -131,13 +131,13 @@ With `fetch`, the rejection is a `TypeError: fetch failed` whose `cause` is the 
 
 For enabling any real HTTP requests (the default behavior):
 
-```js
+```ts
 nock.enableNetConnect()
 ```
 
 You could allow real HTTP requests for certain host names by providing a string or a regular expression for the hostname, or a function that accepts the hostname and returns true or false. A string is converted to a regular expression, so it matches as a substring of `host:port`:
 
-```js
+```ts
 // Using a string
 nock.enableNetConnect('amazon.com')
 
@@ -159,7 +159,7 @@ http.get('http://google.com/')
 
 A common use case when testing local endpoints would be to disable all but localhost, then add in additional nocks for external requests:
 
-```js
+```ts
 nock.disableNetConnect()
 // Allow localhost connections so we can test local routes and mock servers.
 nock.enableNetConnect('127.0.0.1')
@@ -169,7 +169,7 @@ nock.enableNetConnect('127.0.0.1')
 
 When you're done with the test, you probably want to set everything back to normal:
 
-```js
+```ts
 nock.cleanAll()
 nock.enableNetConnect()
 ```

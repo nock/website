@@ -16,14 +16,14 @@ The same is true for `.replyWithError()`.
 
 Adding `{ retry: 0 }` to the `got` invocations will disable retrying, e.g.:
 
-```js
+```ts
 await got('http://example.test/', { retry: 0 })
 ```
 
 If you need to do this in all your tests, you can create a module
-`got_client.js` which exports a custom got instance:
+`got_client.ts` which exports a custom got instance:
 
-```js
+```ts
 import got from 'got'
 
 export default got.extend({ retry: 0 })
@@ -47,7 +47,7 @@ or setting the `NODE_OPTIONS=--import=nock` environment variable.
 To use Nock with [Axios][], you may need to configure Axios to use the Node
 adapter as in the example below:
 
-```js
+```ts
 import axios from 'axios'
 import nock from 'nock'
 import test from 'ava' // You can use any test framework.
@@ -76,9 +76,9 @@ test('can fetch test response', async t => {
 })
 ```
 
-For Nock + Axios + Jest to work, you'll have to also adapt your jest.config.js, like so:
+For Nock + Axios + Jest to work, you'll have to also adapt your jest.config.ts, like so:
 
-```js
+```ts
 const config = {
   moduleNameMapper: {
     // Force CommonJS build for http adapter to be available.

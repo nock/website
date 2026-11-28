@@ -9,13 +9,13 @@ description: "Configure response bodies, status codes, headers, errors, and dela
 
 You can specify the return status code for a path on the first argument of reply like this:
 
-```js
+```ts
 const scope = nock('http://myapp.iriscouch.com').get('/users/1').reply(404)
 ```
 
 You can also specify the reply body as a string:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .get('/')
   .reply(200, 'Hello from Google!')
@@ -23,7 +23,7 @@ const scope = nock('http://www.google.com')
 
 or as a JSON-encoded object:
 
-```js
+```ts
 const scope = nock('http://myapp.iriscouch.com').get('/').reply(200, {
   username: 'pgte',
   email: 'pedro.teixeira@gmail.com',
@@ -33,7 +33,7 @@ const scope = nock('http://myapp.iriscouch.com').get('/').reply(200, {
 
 or even as a file:
 
-```js
+```ts
 import path from 'node:path'
 
 const scope = nock('http://myapp.iriscouch.com')
@@ -49,7 +49,7 @@ Object bodies are serialized as JSON and a `Content-Type: application/json` head
 
 Instead of a body value, pass a callback as the second argument. It receives the matching Web `Request` and can return a response body or a promise for one:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .post('/echo')
   .reply(201, async request => await request.text())
@@ -61,7 +61,7 @@ const scope = nock('http://www.google.com')
 
 For a dynamic status, body, or headers, pass a single function that returns a tuple. The headers element is optional:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .post('/echo')
   .reply(request => [201, 'THIS IS THE REPLY BODY', { header: 'value' }])
@@ -69,7 +69,7 @@ const scope = nock('http://www.google.com')
 
 An asynchronous reply callback can read the request body before returning:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .post('/echo')
   .reply(async request => {
@@ -80,7 +80,7 @@ const scope = nock('http://www.google.com')
 
 A Stream works too:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .get('/cat-poems')
   .reply(200, request => {
@@ -92,7 +92,7 @@ const scope = nock('http://www.google.com')
 
 A reply callback declared with exactly two parameters, `(request, callback)`, is treated as an error-first callback. Pass the body (or the full reply tuple) to `callback`. An error passed to `callback` is propagated to the request.
 
-```js
+```ts
 nock('http://www.google.com')
   .post('/echo')
   .reply(201, (request, callback) => {
@@ -110,7 +110,7 @@ nock('http://www.google.com')
 
 Reply callbacks receive the matched Web `Request`. Read its URL, headers, or body from that object:
 
-```js
+```ts
 const scope = nock('http://www.google.com')
   .get('/cat-poems')
   .reply(200, request => {
@@ -124,7 +124,7 @@ const scope = nock('http://www.google.com')
 
 You can reply with an error like this:
 
-```js
+```ts
 nock('http://www.google.com')
   .get('/cat-poems')
   .replyWithError('something awful happened')
@@ -132,7 +132,7 @@ nock('http://www.google.com')
 
 Error objects are allowed too:
 
-```js
+```ts
 nock('http://www.google.com')
   .get('/cat-poems')
   .replyWithError(
@@ -158,7 +158,7 @@ Request header matching is configured on a scope or interceptor. See [Match Requ
 
 You can specify the reply headers like this:
 
-```js
+```ts
 const scope = nock('https://api.github.com')
   .get('/repos/atom/atom/license')
   .reply(200, { license: 'MIT' }, { 'X-RateLimit-Remaining': 4999 })
@@ -166,7 +166,7 @@ const scope = nock('https://api.github.com')
 
 Or use a function to generate a header value. In Nock 15, it receives the request and response body; it does not receive a response object. The function may be asynchronous.
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .get('/')
   .reply(200, 'Hello World!', {
@@ -179,7 +179,7 @@ const scope = nock('http://www.headdy.com')
 
 You can also specify default reply headers for all responses like this:
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .defaultReplyHeaders({
     'X-Powered-By': 'Rails',
@@ -191,7 +191,7 @@ const scope = nock('http://www.headdy.com')
 
 Or you can use a function to generate the default headers values:
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .defaultReplyHeaders({
     'Content-Length': (request, body) => body.length,
@@ -205,7 +205,7 @@ const scope = nock('http://www.headdy.com')
 When using `interceptor.reply()` to set a response body manually, you can have the
 `Content-Length` header calculated automatically.
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .replyContentLength()
   .get('/')
@@ -220,7 +220,7 @@ This does not work with streams or other advanced means of specifying the reply 
 
 You can automatically append a `Date` header to your mock reply:
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .replyDate()
   .get('/')
@@ -229,7 +229,7 @@ const scope = nock('http://www.headdy.com')
 
 Or provide your own `Date` object:
 
-```js
+```ts
 const scope = nock('http://www.headdy.com')
   .replyDate(new Date(2015, 0, 1))
   .get('/')
@@ -240,7 +240,7 @@ const scope = nock('http://www.headdy.com')
 
 Use `.delay(ms)` to delay completion of a mocked response body. This is useful for testing timeouts and other timing-sensitive behavior:
 
-```js
+```ts
 nock('http://example.test')
   .get('/slow')
   .delay(200)

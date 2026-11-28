@@ -7,7 +7,7 @@ description: "Listen for request, reply, and unmatched-request events."
 
 A scope emits `request` when a request matches an interceptor and `replied` after the response body finishes. Both events receive the Web `Request` and the matched interceptor; `request` also receives the normalized request body.
 
-```js
+```ts
 scope.on('request', (request, interceptor, body) => {
   console.log('Matched:', request.url, interceptor.method, body)
 })
@@ -21,7 +21,7 @@ scope.on('replied', (request, interceptor) => {
 
 Listen for requests that did not match an interceptor with `nock.emitter`. The first argument is a Web `Request`; when Nock has interceptor candidates, the second argument contains those interceptors and their mismatch reasons.
 
-```js
+```ts
 nock.emitter.on('no match', (req, interceptorResults) => {
   console.log('Request did not match any interceptors:', req.url)
 

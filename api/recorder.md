@@ -7,7 +7,7 @@ description: "Record HTTP interactions and configure recorder output."
 
 Use the recorder to capture real HTTP interactions as Nock definitions:
 
-```js
+```ts
 nock.recorder.rec()
 // Some HTTP calls happen and the nock code necessary to mock
 // those calls will be outputted to console
@@ -27,7 +27,7 @@ When recording is enabled, Nock does no validation, nor will any mocks be enable
 
 If you just want to capture the generated code into a var as an array you can use:
 
-```js
+```ts
 nock.recorder.rec({
   dont_print: true,
 })
@@ -43,7 +43,7 @@ Copy and paste that code into your tests, customize at will, and you're done! Yo
 
 `nock.recorder.play()` returns the recorded output. `nock.recorder.clear()` clears the stored output:
 
-```js
+```ts
 const recordedCalls = nock.recorder.play()
 nock.recorder.clear()
 ```
@@ -52,7 +52,7 @@ nock.recorder.clear()
 
 In case you want to generate the code yourself or use the test data in some other way, you can pass the `output_objects` option to `rec`:
 
-```js
+```ts
 nock.recorder.rec({
   output_objects: true,
 })
@@ -80,7 +80,7 @@ Recording request headers by default is deemed more trouble than it's worth as s
 
 The genuine use cases for recording request headers (e.g. checking authorization) can be handled manually or by using `enable_reqheaders_recording` in `recorder.rec()` options.
 
-```js
+```ts
 nock.recorder.rec({
   dont_print: true,
   output_objects: true,
@@ -94,7 +94,7 @@ Note that even when request headers recording is enabled Nock will never record 
 
 Nock will print using `console.log` by default (assuming that `dont_print` is `false`). If a different function is passed into `logging`, nock will send the log string (or object, when using `output_objects`) to that function. Here's a basic example.
 
-```js
+```ts
 const appendLogToFile = content => {
   fs.appendFile('record.txt', content)
 }
@@ -109,7 +109,7 @@ By default, nock will wrap its output with the separator string `<<<<<<-- cut he
 
 To disable this, set `use_separator` to false.
 
-```js
+```ts
 nock.recorder.rec({
   use_separator: false,
 })

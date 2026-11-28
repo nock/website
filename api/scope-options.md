@@ -7,7 +7,7 @@ description: "Reference for every option accepted when creating a Nock scope."
 
 Pass an options object as the second argument to `nock()` to configure scope matching. All fields are optional.
 
-```js
+```ts
 const scope = nock('https://api.example.test', {
   allowUnmocked: false,
   reqheaders: { accept: 'application/json' },
@@ -38,7 +38,7 @@ A function that decides whether the scope is enabled. It should return `true` to
 
 A function that receives the request origin, including the port (for example `https://api2.example.test:443`), and returns `true` when that origin should match this scope. Use it when the origin varies, such as a numbered subdomain. When omitted, the scope uses exact origin matching. See [Filtering Requests](/guide/filtering#filter-a-scope).
 
-```js
+```ts
 const scope = nock('https://api.example.test', {
   filteringScope: origin => /^https:\/\/api[0-9]+\.example\.test(:443)?$/.test(origin),
 })
